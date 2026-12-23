@@ -246,6 +246,14 @@ SE search "Schema"                       # (no rows); with the default mode Sche
 | `itemsFilter={"ignoredNames":["Order"]}` | 61 items | `Order` finds nothing: every name containing `Order` is dropped, files included |
 | `include="**/*.ts"`, `exclude=[...]` | counts change accordingly | |
 
+`include` that leaves out a detected language (also logged; shown once per session):
+
+```sh
+printf 'module acme\n' > /tmp/se-lt/acme-shop/go.mod   # headless: run it in the box with docker exec
+SE set 'include=**/*.ts'
+SE state     # toast: Search Everywhere can't find Go files in this Go project: ...
+```
+
 Put `itemsFilter` in single quotes so the shell keeps the JSON. Restore with
 `SE set 'itemsFilter={"allowedKinds":[],"ignoredKinds":[],"ignoredNames":[]}'`, or `SE stop` and
 start again.

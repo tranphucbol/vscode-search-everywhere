@@ -305,6 +305,8 @@ the language servers while indexing, and for libraries, commands and text search
   from `searchEverywhere.alwaysInclude` are indexed on top of either preset. Adding or
   removing a marker file reindexes the workspace. Turn presets off with
   `searchEverywhere.languagePresets`.
+  If your own `searchEverywhere.include` leaves out the project's Go or Java files, a
+  notification says so.
 - **Go methods** are stored by their name with the receiver type as container: gopls reports
   `(*Server).Start`, which is found by `Start` or `Server.Start` and shown as
   `Start   (*Server) · method`.

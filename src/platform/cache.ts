@@ -7,6 +7,7 @@ export const cacheKeys = {
   notSaveUriPathsKey: "notSavedUris",
   recentItemsKey: "recentItems",
   indexedConfigKey: "indexedConfig",
+  includeWarningDismissedKey: "includeWarningDismissed",
 };
 
 let extensionContext: vscode.ExtensionContext;
@@ -79,6 +80,19 @@ export function updateIndexedConfig(snapshot: string): void {
   extensionContext?.workspaceState?.update(
     cacheKeys.indexedConfigKey,
     snapshot
+  );
+}
+
+export function isIncludeWarningDismissed(): boolean {
+  return !!extensionContext?.workspaceState?.get(
+    cacheKeys.includeWarningDismissedKey
+  );
+}
+
+export function dismissIncludeWarning(): void {
+  extensionContext?.workspaceState?.update(
+    cacheKeys.includeWarningDismissedKey,
+    true
   );
 }
 

@@ -35,6 +35,15 @@ describe("Lifecycle", () => {
       assert.equal(clearAllStub.called, false);
     });
 
+    it("should check the include warning", async () => {
+      const showIfNeededStub = setups.init
+        .setupForComparingIndexedConfig(undefined, '{"presets":["go"]}')
+        .pop();
+      await lifecycle.init();
+
+      assert.equal(showIfNeededStub?.calledOnce, true);
+    });
+
     it("should keep an index that has no recorded settings", async () => {
       const [clearAllStub] = setups.init.setupForComparingIndexedConfig(
         undefined,
