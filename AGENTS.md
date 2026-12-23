@@ -112,8 +112,9 @@ src/database/               the SQLite index; imports go index.ts -> storage | s
   search/                   search (cache lookup, recent boost), tiers (the tiered SQL)
 src/platform/               VS Code and the machine; imports go settings -> root
   settings/                 config (every `searchEverywhere.*` setting is read here), presets,
-                            patternProvider (include/exclude globs, gitignore mode)
-  cache.ts                  workspaceState: config snapshot, unsaved URIs
+                            patternProvider (include/exclude globs, gitignore mode),
+                            includeWarning (`include` leaves out a detected language)
+  cache.ts                  workspaceState: config snapshot, unsaved URIs, dismissed warning
   logger.ts, gitService.ts  output channel; fingerprint and diffs for the shared worktree cache
 src/shared/                 no feature imports: types (declares fields newer than the pinned
                             @types/vscode), events (every EventEmitter), async, glob, paths,

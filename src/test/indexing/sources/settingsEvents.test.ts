@@ -131,6 +131,18 @@ describe("SettingsEvents", () => {
       assert.equal(indexStub.calledOnce, true);
     });
 
+    it("should check the include warning when extension configuration has changed", async () => {
+      const showIfNeededStub =
+        setups.handleDidChangeConfiguration
+          .setupForInvokingIndexWhenExtensionConfigurationChanged()
+          .pop();
+      await settingsEvents.handleDidChangeConfiguration(
+        getConfigurationChangeEvent(true)
+      );
+
+      assert.equal(showIfNeededStub?.calledOnce, true);
+    });
+
     it("should onDidDebounceConfigToggle event be emitted if isDebounceConfigurationToggled is true", async () => {
       const eventEmitter =
         setups.handleDidChangeConfiguration.setupForEmittingDebounceConfigToggleEvent();
@@ -203,6 +215,18 @@ describe("SettingsEvents", () => {
       assert.equal(indexStub.calledOnce, true);
     });
 
+    it("should check the include warning when workspace folders have changed", async () => {
+      const showIfNeededStub =
+        setups.handleDidChangeWorkspaceFolders
+          .setupForInvokingIndexWhenWorkspaceFoldersChanged()
+          .pop();
+      await settingsEvents.handleDidChangeWorkspaceFolders(
+        getWorkspaceFoldersChangeEvent(true)
+      );
+
+      assert.equal(showIfNeededStub?.calledOnce, true);
+    });
+
     it("should do nothing if extension configuration has not changed", async () => {
       const [queuedStub] =
         setups.handleDidChangeWorkspaceFolders.setupForDoingNothingWhenWorkspaceFoldersNotChanged();
@@ -225,6 +249,17 @@ describe("SettingsEvents", () => {
       assert.deepEqual(indexStub.firstCall.args, [
         ActionTrigger.ConfigurationChange,
       ]);
+    });
+
+    it("should check the include warning when a marker file is added", async () => {
+      const showIfNeededStub = setups.handleDidChangeMarkerFile
+        .setupForMarkerFile(true, true)
+        .pop();
+      await settingsEvents.handleDidChangeMarkerFile(
+        vscode.Uri.file("/ws/go.mod")
+      );
+
+      assert.equal(showIfNeededStub?.calledOnce, true);
     });
 
     it("should not reindex when the detected presets did not change", async () => {

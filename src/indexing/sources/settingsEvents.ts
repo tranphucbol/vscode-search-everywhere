@@ -10,6 +10,7 @@ import { dataConverter } from "../../symbols/items/dataConverter";
 import { scan } from "../../symbols/scan/scan";
 import { database } from "../../database";
 import { fileWatcher } from "./fileWatcher";
+import { includeWarning } from "../../platform/settings/includeWarning";
 import { isRootMarker, markerFileGlob, refreshPresets } from "../../platform/settings/presets";
 import { ActionTrigger, ExcludeMode } from "../../shared/types";
 import { asyncUtils } from "../../shared/async";
@@ -35,6 +36,7 @@ async function handleDidChangeConfiguration(
   if (settingsEvents.shouldReindexOnConfigurationChange(event)) {
     reloadComponents();
     settingsEvents.shouldRestartFileWatcher(event) && fileWatcher.startWatching();
+    includeWarning.showIfNeeded();
     onWillReindexOnConfigurationChangeEventEmitter.fire();
     await changes.reindex(ActionTrigger.ConfigurationChange);
   } else if (isDebounceConfigurationToggled(event)) {
@@ -70,6 +72,7 @@ async function handleDidChangeWorkspaceFolders(
     workspaceFolders.setWorkspaceFoldersCommonPath();
     await refreshPresets();
     await settingsEvents.reloadConfig();
+    includeWarning.showIfNeeded();
     await changes.reindex(ActionTrigger.WorkspaceFoldersChange);
   }
 }
@@ -77,6 +80,7 @@ async function handleDidChangeWorkspaceFolders(
 async function handleDidChangeMarkerFile(uri: vscode.Uri) {
   if (isRootMarker(uri) && (await refreshPresets())) {
     await settingsEvents.reloadConfig();
+    includeWarning.showIfNeeded();
     onWillReindexOnConfigurationChangeEventEmitter.fire();
     await changes.reindex(ActionTrigger.ConfigurationChange);
   }

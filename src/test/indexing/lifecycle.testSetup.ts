@@ -4,6 +4,7 @@ import * as cache from "../../platform/cache";
 import * as config from "../../platform/settings/config";
 import { database, SeedMeta } from "../../database";
 import { logger } from "../../platform/logger";
+import { includeWarning } from "../../platform/settings/includeWarning";
 import * as presets from "../../platform/settings/presets";
 import { dataConverter } from "../../symbols/items/dataConverter";
 import { scan } from "../../symbols/scan/scan";
@@ -270,6 +271,10 @@ export const getTestSetups = () => {
             {
               object: dataConverter,
               method: "fetchConfig",
+            },
+            {
+              object: includeWarning,
+              method: "showIfNeeded",
             },
           ],
           sandbox

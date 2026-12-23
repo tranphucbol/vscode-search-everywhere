@@ -1,11 +1,14 @@
 import * as vscode from "vscode";
+import { expandBraces, globToRegExp } from "../../shared/glob";
 import { ItemsFilter } from "../../shared/types";
 
 export type PresetName = "go" | "java";
 export type PresetKey = "include" | "exclude" | "itemsFilter";
 
 interface Preset {
+  label: string;
   markers: string[];
+  sourceExtensions: string[];
   includeExtensions: string[];
   exclude: string[];
   ignoredKinds: number[];
@@ -13,13 +16,16 @@ interface Preset {
 
 const presetDefinitions: { [name in PresetName]: Preset } = {
   go: {
+    label: "Go",
     markers: ["go.mod", "go.work"],
+    sourceExtensions: ["go"],
     includeExtensions: ["go", "mod", "work", "proto", "yaml", "yml", "json"],
     exclude: ["**/vendor/**", "**/bin/**", "**/testdata/**"],
     // vscode.SymbolKind.TypeParameter = 25
     ignoredKinds: [25],
   },
   java: {
+    label: "Java",
     markers: [
       "pom.xml",
       "build.gradle",
@@ -27,6 +33,7 @@ const presetDefinitions: { [name in PresetName]: Preset } = {
       "settings.gradle",
       "settings.gradle.kts",
     ],
+    sourceExtensions: ["java", "kt"],
     includeExtensions: [
       "java",
       "kt",
@@ -101,6 +108,38 @@ export function getActivePresets(): PresetName[] {
 
 export function setActivePresets(presets: PresetName[]): void {
   activePresets = presets;
+}
+
+export function getPresetLabel(name: PresetName): string {
+  return presetDefinitions[name].label;
+}
+
+function canMatchExtension(glob: string, extension: string): boolean {
+  return expandBraces(glob).some((pattern) => {
+    const fileName = pattern.slice(pattern.lastIndexOf("/") + 1);
+    const extensionPattern = fileName.slice(fileName.lastIndexOf(".") + 1);
+    return (
+      globToRegExp(fileName).test(`file.${extension}`) ||
+      (extensionPattern !== "*" &&
+        globToRegExp(extensionPattern).test(extension))
+    );
+  });
+}
+
+/**
+ * The presets none of whose source files the globs can match. Folders and name prefixes are
+ * ignored, so `cmd/**\/*_handler.go` covers Go; `.env.*` does not.
+ */
+export function presetsNotCovered(
+  globs: string[],
+  presets: PresetName[]
+): PresetName[] {
+  return presets.filter(
+    (name) =>
+      !presetDefinitions[name].sourceExtensions.some((extension) =>
+        globs.some((glob) => canMatchExtension(glob, extension))
+      )
+  );
 }
 
 /** Whether a created or deleted file is a marker at a workspace folder root. */

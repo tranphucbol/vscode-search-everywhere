@@ -5,6 +5,7 @@ import * as config from "../../../platform/settings/config";
 import { dataConverter } from "../../../symbols/items/dataConverter";
 import { scan } from "../../../symbols/scan/scan";
 import { database } from "../../../database";
+import { includeWarning } from "../../../platform/settings/includeWarning";
 import * as presets from "../../../platform/settings/presets";
 import { ExcludeMode } from "../../../shared/types";
 import { workspaceFolders } from "../../../shared/workspaceFolders";
@@ -128,6 +129,10 @@ export const getTestSetups = () => {
             {
               object: config,
               method: "fetchExcludeMode",
+            },
+            {
+              object: includeWarning,
+              method: "showIfNeeded",
             },
           ],
           sandbox
@@ -331,6 +336,10 @@ export const getTestSetups = () => {
               object: settingsEvents,
               method: "reloadConfig",
             },
+            {
+              object: includeWarning,
+              method: "showIfNeeded",
+            },
           ],
           sandbox
         );
@@ -371,6 +380,10 @@ export const getTestSetups = () => {
               object: presets,
               method: "refreshPresets",
               returns: Promise.resolve(presetsChanged),
+            },
+            {
+              object: includeWarning,
+              method: "showIfNeeded",
             },
           ],
           sandbox

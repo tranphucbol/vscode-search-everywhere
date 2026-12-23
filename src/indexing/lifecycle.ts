@@ -9,6 +9,7 @@ import { dataConverter } from "../symbols/items/dataConverter";
 import { scan } from "../symbols/scan/scan";
 import { database } from "../database";
 import { logger } from "../platform/logger";
+import { includeWarning } from "../platform/settings/includeWarning";
 import { refreshPresets } from "../platform/settings/presets";
 import { ActionTrigger } from "../shared/types";
 import { workspaceFolders } from "../shared/workspaceFolders";
@@ -57,6 +58,7 @@ async function init() {
   await scan.fetchConfig();
   dataConverter.fetchConfig();
   lifecycle.registerEventListeners();
+  includeWarning.showIfNeeded();
 }
 
 function registerEventListeners(): void {
