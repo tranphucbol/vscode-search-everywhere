@@ -4,11 +4,9 @@ All notable changes to the "vscode-search-everywhere" extension will be document
 
 ## [Unreleased]
 
+## [0.7.0] - 2026-12-23
 ### ✨ Features
-
-- **Warning when `include` hides your language**: in a Go or Java project, a
-  `searchEverywhere.include` of your own replaces the language preset. When it leaves out the
-  project's Go or Java files, a notification now says so and opens the setting.
+- **Warning when `include` hides your language**: in a Go or Java project, a `searchEverywhere.include` of your own replaces the language preset. When it leaves out the project's Go or Java files, a notification now says so and opens the setting.
 
 ## [0.6.1] - 2026-11-01
 ### 🔧 Changes
